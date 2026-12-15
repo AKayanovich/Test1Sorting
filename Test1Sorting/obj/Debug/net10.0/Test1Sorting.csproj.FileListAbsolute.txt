@@ -1,0 +1,14 @@
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/bin/Debug/net10.0/Test1Sorting
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/bin/Debug/net10.0/Test1Sorting.deps.json
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/bin/Debug/net10.0/Test1Sorting.runtimeconfig.json
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/bin/Debug/net10.0/Test1Sorting.dll
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/bin/Debug/net10.0/Test1Sorting.pdb
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.GeneratedMSBuildEditorConfig.editorconfig
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.AssemblyInfoInputs.cache
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.AssemblyInfo.cs
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.csproj.CoreCompileInputs.cache
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.dll
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/refint/Test1Sorting.dll
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.pdb
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/Test1Sorting.genruntimeconfig.cache
+/home/akaya/RiderProjects/Test1Sorting/Test1Sorting/obj/Debug/net10.0/ref/Test1Sorting.dll

@@ -1,6 +1,6 @@
 namespace Test1Sorting.Sorting;
 
-internal sealed class OperationCounter
+sealed class OperationCounter
 {
     public long Comparisons { get; private set; }
 
@@ -8,9 +8,9 @@ internal sealed class OperationCounter
 
     public long Total => Comparisons + Moves;
 
-    public void AddComparison(long count = 1)
+    public void AddComparison()
     {
-        Comparisons += count;
+        Comparisons++;
     }
 
     public void AddMove(long count = 1)

@@ -6,6 +6,7 @@ internal static class ConsoleUi
 {
     private const int SmallArrayLimit = 20;
     private const int MaxThreshold = 32;
+    private const int PureQuickThreshold = 1;
     private const int MinMenuChoice = 0;
     private const int MaxMenuChoice = 4;
 
@@ -43,7 +44,9 @@ internal static class ConsoleUi
                     RunInsertionOperations();
                     break;
                 case 4:
-                    RunShellComparison();
+                    RunQuickComparison();
+                    break;
+                default:
                     break;
             }
         }
@@ -56,7 +59,7 @@ internal static class ConsoleUi
         Console.WriteLine("1 - QuickSort + InsertionSort, подбор k");
         Console.WriteLine("2 - MergeSort + InsertionSort, подбор k");
         Console.WriteLine("3 - Подсчёт операций сортировки вставками");
-        Console.WriteLine("4 - Сравнение модификаций сортировки Шелла");
+        Console.WriteLine("4 - Сравнение быстрой сортировки Хоара с модификациями");
         Console.WriteLine("0 - Выход");
     }
 
@@ -70,7 +73,9 @@ internal static class ConsoleUi
         long bestOperations = long.MaxValue;
         for (int threshold = 1; threshold <= maxThreshold; threshold++)
         {
-            OperationCounter counter = CountHybridOperations(arrays, threshold, sortAction);
+            OperationCounter counter = CountOperations(
+                arrays,
+                (array, operationCounter) => sortAction(array, threshold, operationCounter));
             Console.WriteLine($"k = {threshold}: всего операций {counter.Total} (сравнений: {counter.Comparisons}, перемещений: {counter.Moves})");
             if (counter.Total < bestOperations)
             {
@@ -84,17 +89,16 @@ internal static class ConsoleUi
         Console.WriteLine($"Всего операций: {bestOperations}");
     }
 
-    private static OperationCounter CountHybridOperations(
+    private static OperationCounter CountOperations(
         int[][] arrays,
-        int threshold,
-        Action<int[], int, OperationCounter?> sortAction)
+        Action<int[], OperationCounter?> sortAction)
     {
         OperationCounter total = new();
         foreach (int[] source in arrays)
         {
             int[] copy = (int[])source.Clone();
             OperationCounter counter = new();
-            sortAction(copy, threshold, counter);
+            sortAction(copy, counter);
             total.Add(counter);
         }
 
@@ -117,31 +121,50 @@ internal static class ConsoleUi
         }
     }
 
-    private static void RunShellComparison()
+    private static void RunQuickComparison()
     {
-        Console.WriteLine("Задание 4: Сравнение модификаций сортировки Шелла");
+        Console.WriteLine("Задание 4: Сравнение быстрой сортировки Хоара с модификациями");
         BenchmarkParameters parameters = ReadBenchmarkParameters();
+        int threshold = ConsoleInput.ReadPositiveInt("Введите k (порог для модификаций): ");
         int[][] arrays = ArrayGenerator.GenerateArrays(parameters.Count, parameters.Length, parameters.MaxValue);
-        OperationCounter threePlusOne = CountShellOperations(arrays, ShellGapSequence.ThreePlusOne);
-        OperationCounter twoPlusOne = CountShellOperations(arrays, ShellGapSequence.TwoPlusOne);
-        PrintShellResult("Вариант (а): h(k-1) = 3h(k) + 1", threePlusOne);
-        PrintShellResult("Вариант (б): h(k-1) = 2h(k) + 1", twoPlusOne);
-        string winner = threePlusOne.Total <= twoPlusOne.Total ? "вариант (а)" : "вариант (б)";
-        Console.WriteLine($"Меньшее число операций: {winner}");
+        OperationCounter hoare = CountOperations(
+            arrays,
+            (array, counter) => HybridQuickSorter.Sort(array, PureQuickThreshold, counter));
+        OperationCounter insertion = CountOperations(
+            arrays,
+            (array, counter) => HybridQuickSorter.Sort(array, threshold, SubarraySortMethod.Insertion, counter));
+        OperationCounter selection = CountOperations(
+            arrays,
+            (array, counter) => HybridQuickSorter.Sort(array, threshold, SubarraySortMethod.Selection, counter));
+        Console.WriteLine("Рекурсивная быстрая сортировка Хоара");
+        PrintOperationDetails(hoare);
+        Console.WriteLine($"Модификация (а): быстрая сортировка + простые вставки (k = {threshold})");
+        PrintOperationDetails(insertion);
+        Console.WriteLine($"Модификация (б): быстрая сортировка + простой выбор (k = {threshold})");
+        PrintOperationDetails(selection);
+        PrintBestVariant(hoare, insertion, selection);
     }
 
-    private static OperationCounter CountShellOperations(int[][] arrays, ShellGapSequence sequence)
+    private static void PrintBestVariant(
+        OperationCounter hoare,
+        OperationCounter insertion,
+        OperationCounter selection)
     {
-        OperationCounter total = new();
-        foreach (int[] source in arrays)
+        string winner;
+        if (insertion.Total <= hoare.Total && insertion.Total <= selection.Total)
         {
-            int[] copy = (int[])source.Clone();
-            OperationCounter counter = new();
-            ShellSorter.Sort(copy, sequence, counter);
-            total.Add(counter);
+            winner = "модификация (а)";
+        }
+        else if (selection.Total <= hoare.Total && selection.Total <= insertion.Total)
+        {
+            winner = "модификация (б)";
+        }
+        else
+        {
+            winner = "рекурсивная быстрая сортировка Хоара";
         }
 
-        return total;
+        Console.WriteLine($"Меньшее число операций: {winner}");
     }
 
     private static BenchmarkParameters ReadBenchmarkParameters()
@@ -150,12 +173,6 @@ internal static class ConsoleUi
         int count = ConsoleInput.ReadPositiveInt("Введите R (количество массивов): ");
         int maxValue = ConsoleInput.ReadMaxValue("Введите M (максимальное значение): ");
         return new BenchmarkParameters(length, count, maxValue);
-    }
-
-    private static void PrintShellResult(string title, OperationCounter counter)
-    {
-        Console.WriteLine(title);
-        PrintOperationDetails(counter);
     }
 
     private static void PrintOperationDetails(OperationCounter counter)

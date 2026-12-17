@@ -1,6 +1,6 @@
 namespace Test1Sorting.Sorting;
 
-internal static class ArrayGenerator
+static class ArrayGenerator
 {
     public static int[] Generate(int length, int maxValue)
     {

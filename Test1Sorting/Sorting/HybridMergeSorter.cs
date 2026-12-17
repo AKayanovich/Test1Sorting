@@ -1,10 +1,10 @@
 namespace Test1Sorting.Sorting;
 
-internal static class HybridMergeSorter
+static class HybridMergeSorter
 {
     public static void Sort(int[] array, int threshold, OperationCounter? counter = null)
     {
-        if (array.Length <= 1)      
+        if (array.Length <= 1)
         {
             return;
         }
@@ -67,27 +67,24 @@ internal static class HybridMergeSorter
             bufferIndex++;
         }
 
-        CopyRemaining(array, buffer, leftIndex, middle, ref bufferIndex, counter);
-        CopyRemaining(array, buffer, rightIndex, right, ref bufferIndex, counter);
+        while (leftIndex <= middle)
+        {
+            buffer[bufferIndex] = array[leftIndex];
+            counter?.AddMove();
+            leftIndex++;
+            bufferIndex++;
+        }
+
+        while (rightIndex <= right)
+        {
+            buffer[bufferIndex] = array[rightIndex];
+            counter?.AddMove();
+            rightIndex++;
+            bufferIndex++;
+        }
+
         int length = right - left + 1;
         Array.Copy(buffer, left, array, left, length);
         counter?.AddMove(length);
-    }
-
-    private static void CopyRemaining(
-        int[] array,
-        int[] buffer,
-        int index,
-        int end,
-        ref int bufferIndex,
-        OperationCounter? counter)
-    {
-        while (index <= end)
-        {
-            buffer[bufferIndex] = array[index];
-            counter?.AddMove();
-            index++;
-            bufferIndex++;
-        }
     }
 }

@@ -1,17 +1,32 @@
 namespace Test1Sorting.Sorting;
 
+internal enum SubarraySortMethod
+{
+    Insertion,
+    Selection
+}
+
 internal static class HybridQuickSorter
 {
     private const int SwapMoveCount = 2;
 
     public static void Sort(int[] array, int threshold, OperationCounter? counter = null)
     {
+        Sort(array, threshold, SubarraySortMethod.Insertion, counter);
+    }
+
+    public static void Sort(
+        int[] array,
+        int threshold,
+        SubarraySortMethod method,
+        OperationCounter? counter = null)
+    {
         if (array.Length <= 1)
         {
             return;
         }
 
-        SortRange(array, 0, array.Length - 1, threshold, counter);
+        SortRange(array, 0, array.Length - 1, threshold, method, counter);
     }
 
     private static void SortRange(
@@ -19,6 +34,7 @@ internal static class HybridQuickSorter
         int left,
         int right,
         int threshold,
+        SubarraySortMethod method,
         OperationCounter? counter)
     {
         if (left >= right)
@@ -28,13 +44,30 @@ internal static class HybridQuickSorter
 
         if (right - left + 1 < threshold)
         {
-            InsertionSorter.Sort(array, left, right, counter);
+            SortSmall(array, left, right, method, counter);
             return;
         }
 
         int split = Partition(array, left, right, counter);
-        SortRange(array, left, split, threshold, counter);
-        SortRange(array, split + 1, right, threshold, counter);
+        SortRange(array, left, split, threshold, method, counter);
+        SortRange(array, split + 1, right, threshold, method, counter);
+    }
+
+    private static void SortSmall(
+        int[] array,
+        int left,
+        int right,
+        SubarraySortMethod method,
+        OperationCounter? counter)
+    {
+        if (method == SubarraySortMethod.Insertion)
+        {
+            InsertionSorter.Sort(array, left, right, counter);
+        }
+        else
+        {
+            SelectionSorter.Sort(array, left, right, counter);
+        }
     }
 
     private static int Partition(int[] array, int left, int right, OperationCounter? counter)
@@ -44,25 +77,19 @@ internal static class HybridQuickSorter
         int j = right + 1;
         while (true)
         {
-            while (true)
+            do
             {
                 i++;
                 counter?.AddComparison();
-                if (array[i] >= pivot)
-                {
-                    break;
-                }
             }
+            while (array[i] < pivot);
 
-            while (true)
+            do
             {
                 j--;
                 counter?.AddComparison();
-                if (array[j] <= pivot)
-                {
-                    break;
-                }
             }
+            while (array[j] > pivot);
 
             if (i >= j)
             {

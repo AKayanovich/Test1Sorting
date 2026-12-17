@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace Test1Sorting;
 
-internal static class ConsoleInput
+static class ConsoleInput
 {
     private const int PositiveMinimum = 1;
     private const int MaxValueMinimum = 0;

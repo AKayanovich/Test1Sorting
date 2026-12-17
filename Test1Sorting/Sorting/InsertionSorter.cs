@@ -1,6 +1,6 @@
 namespace Test1Sorting.Sorting;
 
-internal static class InsertionSorter
+static class InsertionSorter
 {
     public static void Sort(int[] array, OperationCounter? counter = null)
     {

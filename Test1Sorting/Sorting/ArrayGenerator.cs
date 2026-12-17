@@ -2,6 +2,7 @@ namespace Test1Sorting.Sorting;
 
 static class ArrayGenerator
 {
+    // Случайные числа в диапазоне 0..maxValue.
     public static int[] Generate(int length, int maxValue)
     {
         int[] array = new int[length];

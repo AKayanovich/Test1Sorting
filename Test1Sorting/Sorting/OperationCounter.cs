@@ -1,5 +1,6 @@
 namespace Test1Sorting.Sorting;
 
+// Элементарная операция: сравнение элементов или запись в массив.
 sealed class OperationCounter
 {
     public long Comparisons { get; private set; }

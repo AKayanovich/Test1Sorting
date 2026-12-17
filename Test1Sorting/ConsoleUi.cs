@@ -63,6 +63,7 @@ internal static class ConsoleUi
         Console.WriteLine("0 - Выход");
     }
 
+    // Подбор k по минимуму элементарных операций на R массивах.
     private static void RunThresholdTask(string title, Action<int[], int, OperationCounter?> sortAction)
     {
         Console.WriteLine(title);
@@ -89,6 +90,7 @@ internal static class ConsoleUi
         Console.WriteLine($"Всего операций: {bestOperations}");
     }
 
+    // Суммирует операции по копиям исходных массивов.
     private static OperationCounter CountOperations(
         int[][] arrays,
         Action<int[], OperationCounter?> sortAction)
@@ -127,6 +129,7 @@ internal static class ConsoleUi
         BenchmarkParameters parameters = ReadBenchmarkParameters();
         int threshold = ConsoleInput.ReadPositiveInt("Введите k (порог для модификаций): ");
         int[][] arrays = ArrayGenerator.GenerateArrays(parameters.Count, parameters.Length, parameters.MaxValue);
+        // При k = 1 модификация не срабатывает — чистая сортировка Хоара.
         OperationCounter hoare = CountOperations(
             arrays,
             (array, counter) => HybridQuickSorter.Sort(array, PureQuickThreshold, counter));

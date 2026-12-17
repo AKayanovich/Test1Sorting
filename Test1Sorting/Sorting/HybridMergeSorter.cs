@@ -26,6 +26,7 @@ static class HybridMergeSorter
             return;
         }
 
+        // Малый участок сортируем вставками.
         if (right - left + 1 < threshold)
         {
             InsertionSorter.Sort(array, left, right, counter);
@@ -38,6 +39,7 @@ static class HybridMergeSorter
         Merge(array, buffer, left, middle, right, counter);
     }
 
+    // Слияние двух отсортированных половин через буфер.
     private static void Merge(
         int[] array,
         int[] buffer,

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Test1Sorting")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e3c186b33a13801416c21fbb61fae19331000c20")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d1a2ccb90a650e4d2f2f39008a001459cda54253")]
 [assembly: System.Reflection.AssemblyProductAttribute("Test1Sorting")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Test1Sorting")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

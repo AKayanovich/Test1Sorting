@@ -15,6 +15,7 @@ internal static class HybridQuickSorter
         Sort(array, threshold, SubarraySortMethod.Insertion, counter);
     }
 
+    // threshold — порог длины участка для перехода к простому методу.
     public static void Sort(
         int[] array,
         int threshold,
@@ -42,6 +43,7 @@ internal static class HybridQuickSorter
             return;
         }
 
+        // Малый участок сортируем без дальнейшего разделения.
         if (right - left + 1 < threshold)
         {
             SortSmall(array, left, right, method, counter);
@@ -70,6 +72,7 @@ internal static class HybridQuickSorter
         }
     }
 
+    // Разбиение Хоара: указатели i и j идут навстречу друг другу.
     private static int Partition(int[] array, int left, int right, OperationCounter? counter)
     {
         int pivot = array[left + ((right - left) / 2)];
